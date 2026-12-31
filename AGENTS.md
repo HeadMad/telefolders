@@ -196,3 +196,12 @@ The platform manages the bot's webhook for you, derived from your deployed
 `handlers/*`, and refreshes it on `push`. If it ever drifts — e.g. someone called
 `setWebhook` with the raw bot token — `npx tgcloud webhook` shows the mismatch and
 `npx tgcloud webhook sync` repairs it.
+
+## Project Context (Multi-Bot Cloud Storage)
+
+This project implements a BYOB multi-bot cloud storage on top of the template above.
+Before making changes, read `.ai/ARCHITECTURE.md` (constraints, BYOB flow, dual auth,
+zero-traffic media pipeline, spike gates G1–G3), `.ai/STATE.md` (current task board —
+update it on completing any task), and `docs/TASKS.md` (6-step MVP roadmap).
+Specialized agents live in `.opencode/agents/` (`architect`, `backend`, `frontend`).
+Where this project spec conflicts with platform facts above, the platform facts win.

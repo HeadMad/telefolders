@@ -1,11 +1,17 @@
 {
-  // To host a Mini App, uncomment and set "source" to its build output folder:
-  // "static": {
-  //   "source": "dist"
-  // },
-  // Run a task (tgcloud/tasks/<name>.js) on a schedule: cron, 5 fields, UTC.
-  // "schedules": {
-  //   "daily-digest": { "task": "digest", "cron": "0 6 * * *" }
-  // },
+  "static": {
+    "source": "dist",
+    "spa": true,
+    "immutable": ["/assets/*"],
+    "headers": [
+      {
+        "path": "/*",
+        "set": {
+          "Referrer-Policy": "no-referrer",
+          "Content-Security-Policy": "default-src 'self'; script-src 'self' https://telegram.org; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' data: https://telegram.org; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"
+        }
+      }
+    ]
+  },
   "$schema": "./node_modules/@tgcloud/cli/schema/tgcloud.json"
 }
